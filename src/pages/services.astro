@@ -6,8 +6,8 @@ const cadWhatsAppLink = getWhatsAppLink('Hi, I would like to inquire about solar
 ---
 
 <BaseLayout 
-  title="Solar Site Survey & CAD Design Services"
-  description="Comprehensive solar engineering services for EPCs & installers: Precision on-site solar site surveys and permit-ready solar CAD plan sets."
+  title="Texas Solar Site Surveys, Land Surveys & CAD Design"
+  description="Explore Texas solar services for installers and EPCs. Request rooftop site surveys, ground-mount land assessments or permit-ready solar CAD plans."
   activeNav="services"
 >
   <!-- SECTION 1: SERVICES HERO (TOP SECTION) -->
@@ -15,9 +15,9 @@ const cadWhatsAppLink = getWhatsAppLink('Hi, I would like to inquire about solar
     <div class="container">
       <div class="hero-inner">
         <div class="sub-badge badge-gold">PRECISION ENGINEERING SERVICES</div>
-        <h1 class="services-hero-title">Precision Field Surveys & CAD Designs</h1>
+        <h1 class="services-hero-title">Texas Solar Surveys & CAD Design</h1>
         <p class="services-hero-lead">
-          From on-site roof geometry and electrical panel audits to permit-ready plan sets. Standardized field data and technical drawings for Solar EPCs and installers.
+          Get site documentation for rooftop and ground-mounted systems, then turn field measurements into permit-ready drawings.
         </p>
       </div>
     </div>
@@ -28,9 +28,9 @@ const cadWhatsAppLink = getWhatsAppLink('Hi, I would like to inquire about solar
     <div class="container">
       <div class="section-header center">
         <div class="sub-badge">CORE CAPABILITIES</div>
-        <h2>Two Dedicated Engineering Disciplines</h2>
+        <h2>Our Three Solar Services</h2>
         <p class="lead">
-          Choose standalone field surveys, custom CAD drafting, or our integrated survey-to-permit turnkey pipeline.
+          Choose the field visit or design service your project needs.
         </p>
       </div>
 
@@ -104,6 +104,22 @@ const cadWhatsAppLink = getWhatsAppLink('Hi, I would like to inquire about solar
               <span>Explore CAD Designs</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
+          </div>
+        </div>
+        <div class="service-spotlight-card card-technical">
+          <div class="spotlight-header">
+            <div class="spotlight-badge">SERVICE 03</div>
+            <span class="spotlight-tag field-tag">GROUND MOUNT</span>
+          </div>
+          <h3 class="spotlight-title">Solar Land Survey</h3>
+          <p class="spotlight-desc">Document the proposed array area and the route back to the meter before your team finalizes a ground-mounted solar layout.</p>
+          <ul class="spotlight-features">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Array location and visible shade sources</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Access, slope and drainage observations</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Electrical equipment and potential trench crossings</span></li>
+          </ul>
+          <div class="spotlight-footer">
+            <a href="/services/land-survey/" class="btn btn-primary btn-md w-100">Explore Solar Land Surveys</a>
           </div>
         </div>
       </div>
@@ -185,7 +201,7 @@ const cadWhatsAppLink = getWhatsAppLink('Hi, I would like to inquire about solar
 
   .dual-service-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 325px), 1fr));
     gap: var(--space-8);
   }
 
