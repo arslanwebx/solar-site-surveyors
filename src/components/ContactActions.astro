@@ -1,0 +1,75 @@
+---
+import { WHATSAPP_PHONE, getWhatsAppLink } from '../data/whatsapp';
+const { global = false } = Astro.props;
+const phone = '+' + WHATSAPP_PHONE;
+const icon = {call:'M6 3H3v3c0 8.3 6.7 15 15 15h3v-5l-5-2-2 2a15 15 0 0 1-6-6l2-2-2-5Z',text:'M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-6 4V5a1 1 0 0 1 1-1Z'};
+---
+<div class:list={['contact-actions', { 'contact-dock':global, 'contact-hero':!global }]} aria-label="Contact options" role="group">
+  {(['call','text'] as const).map(kind => (
+    <a class={'contact-'+kind} href={kind==='call'?'tel:'+phone:getWhatsAppLink()} data-contact={kind} aria-haspopup="dialog" aria-controls={'choose-'+kind}>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d={icon[kind]}/></svg>
+      <span>{kind==='call'?'Call Us':global?'Text Us':'Request a Site Survey'}</span>
+    </a>
+  ))}
+</div>
+{global && <>
+  <dialog id="choose-call" aria-labelledby="call-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="call-title">Call Us</h2>
+    <p>+1 (682) 396-0543</p>
+    <a href={'tel:'+phone}>Call on Phone</a>
+    <a href={'https://wa.me/call/'+WHATSAPP_PHONE}>Call on WhatsApp</a>
+  </dialog>
+  <dialog id="choose-text" aria-labelledby="text-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="text-title">Text Us</h2>
+    <p>For a survey request, include the project address and your preferred date.</p>
+    <a href={getWhatsAppLink()}>Text on WhatsApp</a>
+    <a href={'sms:'+phone}>Text via SMS</a>
+  </dialog>
+</>}
+<script>
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+    const trigger = event.target.closest<HTMLElement>('[data-contact]');
+    if (trigger) {
+      const modal = document.getElementById('choose-'+trigger.dataset.contact);
+      if (modal instanceof HTMLDialogElement && typeof modal.showModal === 'function') {
+        event.preventDefault();
+        modal.showModal();
+      }
+    }
+    if (event.target.matches('dialog[id^="choose-"]') && event.target instanceof HTMLDialogElement) {
+      const r = event.target.getBoundingClientRect();
+      if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) event.target.close();
+    }
+  });
+  const dock = document.querySelector('.contact-dock');
+  const sync = () => dock?.classList.toggle('visible',window.scrollY>80);
+  sync();
+  window.addEventListener('scroll',sync,{passive:true});
+</script>
+<style>
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6rem;align-items:center;justify-content:inherit}
+  .contact-actions a,dialog a{display:flex;align-items:center;justify-content:center;gap:9px;font:700 1rem/1.25 var(--font-heading,sans-serif);min-height:54px;padding:14px 22px;border-radius:10px;background:#096b50;color:white;text-decoration:none;box-shadow:0 4px 12px #071f3320;text-align:center}
+  .contact-actions .contact-call,dialog a:last-child{background:white;color:#102a43;border:1px solid #bccad5}
+  a:hover{filter:brightness(.94)}
+  a:focus-visible,button:focus-visible{outline:3px solid #efaa25;outline-offset:3px}
+  dialog{position:fixed;inset:0;margin:auto;width:min(390px,92vw);border:none;border-radius:18px;padding:28px;background:white;color:#102a43;box-shadow:0 18px 70px #071f3340}
+  dialog::backdrop{background:#071f33ad}
+  dialog h2{font-size:1.55rem;color:#102a43}
+  dialog p{margin:.65rem 0 1.3rem;color:#44596a}
+  dialog a{margin-top:10px}
+  dialog button{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:#edf2f6;color:#102a43;font-size:24px;cursor:pointer}
+  .contact-dock{display:none}
+  :global(.page-hero-content) .contact-hero,:global(.hero-inner) .contact-hero{justify-content:center}
+  @media(max-width:767px){
+    .contact-hero{gap:8px;justify-content:center}
+    .contact-actions a{padding:12px 10px;font-size:.92rem;gap:6px;min-height:50px}
+    .contact-dock.visible{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:990;background:white;box-shadow:0 -4px 22px #102a431c;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+    :global(body){padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+    :global(html){scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+    :global(.whatsapp-floating-container){display:none!important}
+  }
+  @media(max-width:390px){.contact-hero a{width:100%}}
+</style>
