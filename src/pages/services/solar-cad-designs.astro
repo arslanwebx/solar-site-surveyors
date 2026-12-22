@@ -1,4 +1,5 @@
 ---
+import ContactActions from '../../components/ContactActions.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getWhatsAppLink } from '../../data/whatsapp';
@@ -110,15 +111,7 @@ const serviceSchema = {
             Our solar CAD design team turns your site measurements, equipment specifications and proposed layout into permit drawings for residential and commercial projects. Your team gets a coordinated set of plans showing where the panels go, how they mount and how the system connects to the building’s electrical service.
           </p>
 
-          <div class="hero-cta-group">
-            <a href={cadWhatsApp} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-              <span>Request a CAD Quote</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/contact" class="btn btn-outline-white btn-lg">
-              <span>Discuss Your Project</span>
-            </a>
-          </div>
+          <ContactActions />
         </div>
 
         <div class="hero-media-wrap">
