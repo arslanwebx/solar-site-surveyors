@@ -1,4 +1,5 @@
 ---
+import ContactActions from '../components/ContactActions.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getWhatsAppLink } from '../data/whatsapp';
 
@@ -17,6 +18,7 @@ const whatsappContactLink = getWhatsAppLink('Hi, I would like to inquire with th
         <p class="lead" style="color: #94A3B8; max-width: 780px;">
           Have questions about field coverage, scheduling availability, custom CAD deliverable formats, or active project tracking? Reach our operations desk directly.
         </p>
+        <ContactActions />
       </div>
     </div>
   </section>
