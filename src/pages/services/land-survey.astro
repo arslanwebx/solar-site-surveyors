@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getWhatsAppLink } from '../../data/whatsapp';
+
+const path = '/services/land-survey/';
+const quote = getWhatsAppLink('Hi, I need a solar land survey in Texas. Project address or map pin: \nProposed array size: \nTarget date: ');
+const cities = ["Houston","Dallas","Austin","San Antonio","Fort Worth","El Paso","Plano","Corpus Christi"];
+const checks = [
+  ['Proposed array location', 'Wide views from several sides show how the proposed rows sit relative to buildings, fences, tree lines and open ground. Flag any areas the owner wants to keep clear.'],
+  ['Shade and obstructions', 'Photos of nearby trees, poles, silos and rooflines give designers context for a shade study. A single visit only shows shadows at that time of day.'],
+  ['Slope and drainage', 'Record visible grade changes, low spots, erosion and drainage channels. These observations help the civil team decide where it needs elevation data or a closer drainage review.'],
+  ['Equipment access', 'Follow the route from the road to the array. Gate openings, tight turns, soft ground and low branches can affect where a crew unloads racking and modules.'],
+  ['Electrical equipment', 'Identify the meter, service equipment and proposed inverter location. Request readable equipment labels and wider photos so the designer can tell which building each component serves.'],
+  ['Possible trench route', 'Trace the proposed run back to the electrical equipment and flag visible crossings such as driveways, retaining walls and culverts. Underground utility locating is a separate step.']
+];
+const questions = [
+  ['How much does a solar land survey cost in Texas?', 'Pricing depends on travel, the number of array locations, site access and the measurements or photos requested. Send a map pin, layout and checklist for a project quote. Include any alternate locations you want compared.'],
+  ['How much land do I need for ground-mounted solar?', 'Start with a preliminary row layout. The usable footprint depends on module dimensions, tilt, spacing between rows, setbacks and maintenance access. A narrow parcel with a drainage channel can have less usable space than a smaller, open lot.'],
+  ['Can you survey a rural site without a street address?', 'Share a pin for the entrance and a second pin for the proposed array. Include the nearest crossroad, gate instructions and a contact who can provide access on the day of the visit.'],
+  ['Will the photos be enough for a permit?', 'Check the submittal checklist with the city or county reviewing the project and the serving utility. Field photos support plan preparation. The reviewer may also request a dimensioned site plan, engineering documents or a signed survey.'],
+  ['What if I already have a property survey?', 'Send it with the preliminary solar layout. The designer can use the existing document for property information and the site visit to check current conditions, such as a new shed, fence or driveway.'],
+  ['How soon can a visit be scheduled?', 'Share the project location, requested delivery date and access window. Our team will confirm local availability and the expected handoff date before booking.']
+];
+---
+<BaseLayout title="Solar Land Survey in Texas | Ground-Mount Site Surveys"
+  description="Request a solar land survey in Texas for a ground-mounted system. Get site photos and field notes on shade, drainage, access and the route to the meter."
+  canonical={path} activeNav="services" schemaType="WebPage"
+  schemaData={{name:'Solar Land Survey in Texas', url: 'https://solarsitesurveyors.com' + path,
+    mainEntity: {'@type':'Service', name:'Solar Land Survey', serviceType:'Ground-mounted solar site assessment', areaServed:'Texas', provider:{'@type':'Organization',name:'Solar Site Surveyors',url:'https://solarsitesurveyors.com/'}}}}>
+  <section class="section section-dark land-hero">
+    <div class="container">
+      <Breadcrumbs isDark items={[{label:'Home',href:'/'},{label:'Services',href:'/services/'},{label:'Solar Land Survey'}]} />
+      <div class="split">
+        <div>
+          <h1>Solar Land Survey in Texas</h1>
+          <p>Before you finalize a ground-mounted solar layout, check how the crew will reach the array and how the wiring will get back to the meter.</p>
+          <p>We coordinate on-site photos and field notes for Texas solar installers, EPCs and property owners. Your design team can review the proposed array area, visible obstacles and electrical route together before drafting starts.</p>
+          <a class="btn btn-primary" href={quote}>Request a survey on WhatsApp</a>
+        </div>
+        <aside>
+          <div class="kicker">Site visit request</div>
+          <h2>What to send us</h2>
+          <ul><li>Project address or a map pin</li><li>Proposed array location and system size</li><li>Gate access and on-site contact</li><li>Required photos, dimensions and due date</li></ul>
+          <a href="/contact/">Contact our team</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <section class="section container">
+    <h2>What does a solar land survey cover?</h2>
+    <p>Choose the checks your designer needs for a backyard array, ranch installation or commercial ground mount. We confirm the scope with you before the visit.</p>
+    <div class="checks">{checks.map(([title,copy],i) => (
+      <article><small>0{i+1}</small><h3>{title}</h3><p>{copy}</p></article>
+    ))}</div>
+  </section>
+  <section class="section section-warm">
+    <div class="container split">
+      <div>
+        <h2>From a map pin to a design handoff</h2>
+        <p><strong>Before the visit</strong> we review your site sketch and agree on reference points for any requested field dimensions. If the property has multiple meters, identify the one intended for the project.</p>
+        <p><strong>On site</strong> the field team follows the agreed checklist, documenting the proposed footprint, access route and electrical equipment. Restricted areas should be flagged for follow-up.</p>
+        <p><strong>After the visit</strong> your team receives the agreed photos, field notes and requested measurements for layout review. If you need drawings, share the package with our <a href="/services/solar-cad-designs/">solar CAD design team</a>.</p>
+      </div>
+      <aside>
+        <div class="kicker">Example field note</div>
+        <h3>Two routes from a pasture to a barn</h3>
+        <p>The shortest route to the barn meter crosses a concrete driveway. A longer route follows the fence and crosses a shallow ditch.</p>
+        <p>Photograph both crossings, mark the endpoints on the project sketch and record the requested distances. The estimator can then compare driveway work with the extra conduit and drainage considerations along the fence.</p>
+      </aside>
+    </div>
+  </section>
+  <section class="section container reading">
+    <h2>Do you need a licensed land surveyor?</h2>
+    <p>Our solar site visit documents visible conditions for preliminary design. It does not establish property lines, certify easements or provide a sealed topographic survey. A fence may sit well inside the actual property boundary.</p>
+    <p>If your lender, title company or permit reviewer asks for a boundary or ALTA/NSPS land title survey, engage a Texas Registered Professional Land Surveyor. For a solar farm, confirm any separate requirements for topographic mapping, geotechnical testing and civil engineering before ordering fieldwork.</p>
+    <p>Planning panels on a building instead? See our <a href="/services/solar-site-surveys/">roof, attic and electrical site surveys</a>.</p>
+    <h2>Texas service areas</h2>
+    <p>Choose a city for local survey information. For properties outside city limits, send the county and the site entrance location so we can check availability.</p>
+    <nav aria-label="Texas survey cities">{cities.map(city => <a href={'/texas/'+city.toLowerCase().replaceAll(' ','-')+'-solar-site-surveyors/'}>{city}</a>)}<a href="/texas-solar-site-surveyors/">All Texas cities →</a></nav>
+    <h2>Solar land survey questions</h2>
+    {questions.map(([question,answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+  </section>
+  <section class="section section-dark closing"><div class="container">
+    <h2>Have a site in mind?</h2><p>Send the map pin and your layout to confirm scope, pricing and the next available visit.</p>
+    <a class="btn btn-primary" href={quote}>Get a survey quote</a>
+  </div></section>
+</BaseLayout>
+<style>
+  .land-hero,.closing{background:#102a43;color:white}
+  .land-hero h1,.closing h2{color:white}
+  .land-hero h1{font-size:clamp(2.35rem,5vw,4.6rem);line-height:1.06;max-width:16ch}
+  .split,.checks{display:grid;gap:clamp(1rem,3vw,3rem)}
+  .split{align-items:center;grid-template-columns:1.5fr 1fr}
+  .land-hero .split,.checks{margin-top:2rem}
+  p{line-height:1.75;margin:1rem 0;max-width:72ch;color:#46596a}
+  .land-hero .split>div p,.closing p{color:#e1edf5}
+  aside,article{background:white;color:#102a43;border:1px solid #dae4ea;border-radius:1rem;padding:clamp(1.25rem,3vw,2rem)}
+  aside h2,aside h3,article h3{font-size:1.4rem;color:#102a43}
+  aside{border-top:4px solid var(--primary)}
+  li{padding:.65rem 0;border-bottom:1px solid #e2e8ee}
+  ul{list-style:none;padding:0;margin:1rem 0}
+  a:not(.btn),small{color:#09665b;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  small{display:block;margin-bottom:.7rem;text-decoration:none}
+  .checks{grid-template-columns:repeat(3,1fr);gap:1rem}
+  article p,aside p:last-child{margin-bottom:0}
+  .reading{max-width:850px}
+  .reading h2:not(:first-child){margin-top:3rem}
+  nav{display:flex;flex-wrap:wrap;gap:.8rem 1.25rem}
+  details{border-bottom:1px solid #d9e4eb;padding:1.2rem 0}
+  summary{cursor:pointer;font-weight:700}
+  .closing{text-align:center}
+  .closing p{margin:1rem auto 1.5rem}
+  @media(max-width:850px){.split,.checks{grid-template-columns:1fr}.btn{white-space:normal;text-align:center}}
+</style>
