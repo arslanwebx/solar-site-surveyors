@@ -4,15 +4,15 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getWhatsAppLink } from '../../data/whatsapp';
 
 // SEO Metadata
-const pageTitle = 'Solar CAD Design & Permit Plan Sets | PV & Battery Engineering';
-const pageDescription = 'Solar CAD design and permit plan sets for PV and battery projects. Architectural, structural and electrical drawings prepared around AHJ and utility requirements.';
+const pageTitle = 'Solar CAD Design Services | PV Plan Sets & Permit Drawings';
+const pageDescription = 'Get solar permit drawings for rooftop, ground-mount and battery projects. Send your site survey and equipment list for a PV plan set quote and delivery date.';
 const canonicalUrl = 'https://solarsitesurveyors.com/services/solar-cad-designs/';
 
 // Breadcrumbs
 const breadcrumbs = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services/' },
-  { label: 'Solar CAD Designs' }
+  { label: 'Solar CAD Design' }
 ];
 
 const cadWhatsApp = getWhatsAppLink('Hi, I would like to request a solar CAD plan set or discuss project requirements.');
@@ -20,32 +20,36 @@ const cadWhatsApp = getWhatsAppLink('Hi, I would like to request a solar CAD pla
 // FAQ Data for on-page accordion and Schema.org
 const faqs = [
   {
-    question: 'What do you need to start a solar CAD plan set?',
-    answer: 'At minimum, send the project address, verified site information or survey package, equipment selection, electrical-service information, system size / layout requirements and the project AHJ and utility when known. Additional inputs may be required depending on the system type.'
+    "question": "Can I use my sales proposal as a solar permit drawing?",
+    "answer": "A proposal is a useful starting point. It usually shows the array layout and estimated production, but it may leave out mounting details, circuit ratings and the service connection. Send the proposal with your survey so we can check what the permit office still needs."
   },
   {
-    question: 'Can you create plans from a site survey completed by another company?',
-    answer: 'Yes, provided the field information is complete enough for the requested drawing scope. If important dimensions, panel details or equipment information are missing, we will identify the gap before the package is finalized.'
+    "question": "How much does a solar CAD plan set cost?",
+    "answer": "The quote depends on the number of roof faces or arrays, electrical complexity, battery configuration and any engineering review. For a useful comparison, ask whether the price includes editable files, revisions and engineer fees."
   },
   {
-    question: 'Do you design battery and ESS projects?',
-    answer: 'Yes. CAD packages can include battery, gateway, backup-load and associated electrical documentation based on the selected equipment and project configuration.'
+    "question": "How quickly can I get the drawings?",
+    "answer": "Send your target submission date with the survey. We confirm timing after checking the files and any engineering requirements. If you have a deadline, tell us whether you need a first draft or a complete package with signed documents by that date."
   },
   {
-    question: 'Do your plan sets include PE stamps?',
-    answer: 'Plan sets can be prepared for licensed professional review, and stamp coordination can be included when required by the project scope and jurisdiction. The specific engineering discipline and licensure must match the project location and requirement.'
+    "question": "Can my installer supply the site survey?",
+    "answer": "Yes. Send the original photos at full resolution with a dimensioned sketch. A close-up should make the panel label readable, and a wider photo should show where the panel sits relative to the meter. We’ll flag any missing details before drafting."
   },
   {
-    question: 'Are AHJ revisions included?',
-    answer: 'Revision support can be provided for plan-review comments. The exact number or type of included revisions should follow the commercial agreement for the account or project.'
+    "question": "Do I need a single-line or a three-line diagram?",
+    "answer": "Check the utility’s application checklist. A single-line diagram summarizes how the equipment connects. A three-line diagram shows individual conductor connections in more detail. If the utility provides a sample drawing, send it with the application requirements."
   },
   {
-    question: 'Do you guarantee permit approval?',
-    answer: 'No responsible drafting provider can guarantee an AHJ or utility approval. We prepare coordinated drawings around the project requirements and respond to review comments, but final approval remains with the reviewing authority.'
+    "question": "Does the plan set include an engineer’s stamp?",
+    "answer": "Only when the agreed scope includes that review and the licensed engineer approves the work. Send the permit office’s exact wording so we can determine whether it calls for structural calculations, sealed electrical sheets or both."
   },
   {
-    question: 'Can I order CAD without a site survey from you?',
-    answer: 'Yes. CAD drafting can be ordered as a standalone service using verified field data supplied by your team or another survey provider.'
+    "question": "What if the module model changes after I submit the plans?",
+    "answer": "Send the replacement data sheet, the submitted plans and the application status. Even at the same wattage, a module can have different dimensions or electrical ratings. We check the affected sheets and confirm the revision scope. Ask the reviewer how to submit the change."
+  },
+  {
+    "question": "Are permit corrections included in the quote?",
+    "answer": "Check the revision terms in your quote for the number and type of changes covered. Forward all comments together, including any marked-up drawings, so related corrections can be handled in the same revision."
   }
 ];
 
@@ -55,7 +59,7 @@ const serviceSchema = {
   '@graph': [
     {
       '@type': 'Service',
-      'name': 'Solar CAD Design & Permit Plan Sets',
+      'name': 'Solar CAD Design Services',
       'url': canonicalUrl,
       'description': pageDescription,
       'provider': {
@@ -87,9 +91,9 @@ const serviceSchema = {
   canonical={canonicalUrl}
   ogImage="/images/solar_cad_designs.webp"
   preloadImage="/images/solar_cad_designs.webp"
-  schemaData={serviceSchema}
+  schemaData={{ makesOffer: { '@type': 'Offer', itemOffered: serviceSchema['@graph'][0] } }}
 >
-  <!-- Section 1: Hero (Two-Column Layout) -->
+  <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org', ...serviceSchema['@graph'][1]})} />
   <section class="section section-dark service-hero">
     <div class="container">
       <div class="hero-grid">
@@ -97,22 +101,22 @@ const serviceSchema = {
           <Breadcrumbs items={breadcrumbs} isDark={true} />
           
           <div class="discipline-tag-wrap">
-            <span class="discipline-badge badge-blue">ENGINEERING & PERMITTING</span>
+            <span class="discipline-badge badge-blue">SOLAR DRAFTING SERVICES</span>
           </div>
 
-          <h1 class="service-h1">Solar CAD Design & Permit Plan Sets for PV & Battery Projects</h1>
+          <h1 class="service-h1">Solar CAD Design & PV Plan Sets</h1>
           
           <p class="service-lead">
-            Turn verified project information into clean solar drawings your permitting team can actually use. We prepare architectural, structural and electrical plan sets for residential and commercial PV, battery storage and related solar projects, organized around the requirements of the project AHJ, utility and engineering scope.
+            We help solar installers turn site measurements, equipment specs and your proposed solar layout into permit drawings for residential and commercial projects. Your team gets a coordinated set of plans showing where the panels go, how they mount and how the system connects to the building’s electrical service.
           </p>
 
           <div class="hero-cta-group">
             <a href={cadWhatsApp} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-              <span>Request a CAD Plan Set</span>
+              <span>Request a CAD Quote</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
             <a href="/contact" class="btn btn-outline-white btn-lg">
-              <span>Send Project Requirements</span>
+              <span>Discuss Your Project</span>
             </a>
           </div>
         </div>
@@ -130,7 +134,7 @@ const serviceSchema = {
             />
             <div class="floating-media-badge">
               <span class="badge-dot-blue"></span>
-              <span>Permit-Ready Plan Sets</span>
+              <span>PV & Battery Plans</span>
             </div>
           </div>
         </div>
@@ -142,15 +146,15 @@ const serviceSchema = {
   <section class="section section-warm">
     <div class="container narrow-container">
       <div class="section-header text-left">
-        <div class="sub-badge">REVIEWER-READY DRAFTING</div>
-        <h2>Solar drafting that starts with the information reviewers need</h2>
+        <div class="sub-badge">FROM SURVEY TO PLANS</div>
+        <h2>What does a solar CAD designer do with your site survey?</h2>
       </div>
       <div class="editorial-body">
         <p>
-          Permit delays often begin long before a plan reviewer opens the drawing set. Incomplete site data, inconsistent equipment schedules, missing electrical details and generic notes can create revision cycles that slow down operations. Our CAD workflow is built to convert verified site information and equipment specifications into a coordinated plan set with a clear architectural and electrical story.
+          A proposal might show 24 panels on a south-facing roof. The survey shows a plumbing vent in the middle of the second row. Can the designer shift two panels and still leave the required roof access? If one panel has to come off, which drawings need to change?
         </p>
         <p>
-          We can work from our own site survey package or from field data supplied by your team. Before drafting, the project inputs are checked for obvious gaps so missing information can be addressed before it turns into a plan-review comment.
+          We check the proposed layout against roof dimensions, photos and access requirements. If the panel count changes, we flag the difference for your team and update the revised layout, system size, equipment list and electrical diagram together. That way, the crew and the permit reviewer see the same design.
         </p>
       </div>
     </div>
@@ -160,9 +164,9 @@ const serviceSchema = {
   <section class="section section-light">
     <div class="container">
       <div class="section-header center">
-        <div class="sub-badge">DRAWING SET ARCHITECTURE</div>
-        <h2>What the CAD Plan Set Can Include</h2>
-        <p class="lead">Complete sheet sets prepared for AHJ permit submission and utility interconnection.</p>
+        <div class="sub-badge">PLAN SET CONTENTS</div>
+        <h2>What’s in a solar permit plan set?</h2>
+        <p class="lead">The sheets you need depend on the installation, the local permit office and the utility. A typical package draws from these eight items.</p>
       </div>
 
       <div class="grid-2 gap-6">
@@ -172,9 +176,9 @@ const serviceSchema = {
             <div class="scope-icon-wrap">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
             </div>
-            <h3>Cover & project information</h3>
+            <h3>Cover sheet</h3>
           </div>
-          <p>Project address, scope, equipment summary, applicable notes and jurisdiction-specific information provided for the project.</p>
+          <p>The project address, scope of work, system size and sheet index give reviewers a quick way to confirm what the installer plans to add or change.</p>
         </div>
 
         <!-- Sheet 2 -->
@@ -183,9 +187,9 @@ const serviceSchema = {
             <div class="scope-icon-wrap">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             </div>
-            <h3>Site / roof plan</h3>
+            <h3>Site and roof plans</h3>
           </div>
-          <p>Property context, roof geometry, module layout, setbacks, pathways, equipment locations and relevant site notes.</p>
+          <p>A site plan locates the array and equipment on the property. The roof plan shows individual modules, roof edges, vents, setbacks and access pathways.</p>
         </div>
 
         <!-- Sheet 3 -->
@@ -194,9 +198,9 @@ const serviceSchema = {
             <div class="scope-icon-wrap">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
             </div>
-            <h3>Array & attachment details</h3>
+            <h3>Racking and attachments</h3>
           </div>
-          <p>Module layout, attachment pattern, mounting notes and structural information required by the project scope.</p>
+          <p>Mounting details show how the specified racking attaches to the roof or supporting structure. We reference the applicable manufacturer details and any project-specific engineering.</p>
         </div>
 
         <!-- Sheet 4 -->
@@ -205,9 +209,9 @@ const serviceSchema = {
             <div class="scope-icon-wrap">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="9" y1="9" x2="9" y2="15"/><line x1="15" y1="9" x2="15" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
             </div>
-            <h3>Single-line / three-line diagrams</h3>
+            <h3>Electrical diagrams</h3>
           </div>
-          <p>Electrical topology, service connection, conductor and OCPD information, disconnects, inverter / ESS equipment and related electrical notes.</p>
+          <p>A single-line diagram traces the power path from the array to the point of interconnection. We include a three-line diagram when the reviewer needs to see individual conductors.</p>
         </div>
 
         <!-- Sheet 5 -->
@@ -216,9 +220,9 @@ const serviceSchema = {
             <div class="scope-icon-wrap">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
             </div>
-            <h3>Equipment schedules</h3>
+            <h3>Equipment schedule</h3>
           </div>
-          <p>Modules, inverters, optimizers / microinverters, batteries, gateways, disconnects and other specified equipment.</p>
+          <p>A table lists model numbers, quantities and ratings for the modules, inverters and other equipment, including optimizers or batteries where applicable.</p>
         </div>
 
         <!-- Sheet 6 -->
@@ -227,9 +231,9 @@ const serviceSchema = {
             <div class="scope-icon-wrap">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             </div>
-            <h3>Placards & labels</h3>
+            <h3>Labels and placards</h3>
           </div>
-          <p>Project-specific warning labels and placard schedules based on the applicable design and jurisdiction requirements.</p>
+          <p>The label sheet identifies the warnings and equipment markings called for on the project, along with placement notes for the installation crew.</p>
         </div>
 
         <!-- Sheet 7 -->
@@ -238,9 +242,9 @@ const serviceSchema = {
             <div class="scope-icon-wrap">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </div>
-            <h3>Cut sheets & supporting documents</h3>
+            <h3>Manufacturer data sheets</h3>
           </div>
-          <p>Manufacturer documentation and supporting material organized with the permit package when requested.</p>
+          <p>When requested, we include the relevant pages for the selected equipment so reviewers can check ratings against the models shown on the plans.</p>
         </div>
 
         <!-- Sheet 8 -->
@@ -249,9 +253,9 @@ const serviceSchema = {
             <div class="scope-icon-wrap">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             </div>
-            <h3>PE stamp coordination</h3>
+            <h3>Engineering review</h3>
           </div>
-          <p>Packages can be prepared for review by the appropriate licensed professional when structural or electrical engineering stamps are required.</p>
+          <p>If a reviewer asks for sealed drawings or calculations, we can coordinate review with a licensed professional engineer. Confirm this separately when you request a quote.</p>
         </div>
       </div>
     </div>
@@ -262,30 +266,30 @@ const serviceSchema = {
     <div class="container">
       <div class="section-header center">
         <div class="sub-badge">SYSTEM CONFIGURATIONS</div>
-        <h2>Supported Project Types</h2>
-        <p class="lead">Drafting support tailored for residential portfolios, storage retrofits, and commercial facilities.</p>
+        <h2>Solar projects we draft</h2>
+        <p class="lead">The information we need changes with the mounting method, electrical service and equipment already on site.</p>
       </div>
 
       <div class="grid-3 gap-6">
         <div class="type-card card-technical">
-          <h4>Residential rooftop PV</h4>
-          <p>Permit drawing sets for common residential rooftop systems using project-specific module, inverter and interconnection details.</p>
+          <h3>Residential rooftop solar</h3>
+          <p>Send roof measurements, attic or framing photos, and clear views of the meter and main service panel. Include any roof faces the homeowner wants to keep clear.</p>
         </div>
         <div class="type-card card-technical">
-          <h4>PV + battery / ESS</h4>
-          <p>Layouts and electrical drawings for projects that include battery storage, gateways, transfer equipment, backup loads and associated disconnects.</p>
+          <h3>Solar with battery storage</h3>
+          <p>Tell us whether the battery will back up the whole home or selected circuits. We show the battery, gateway, transfer equipment and backup panel where applicable.</p>
         </div>
         <div class="type-card card-technical">
-          <h4>Ground-mount solar</h4>
-          <p>Site and electrical drawing packages for ground-mount projects where the available field data and engineering scope support the design.</p>
+          <h3>Ground-mounted arrays</h3>
+          <p>Mark the proposed rows, equipment locations and route to the meter. A <a href="/services/land-survey/">solar land survey</a> can document access and potential trench crossings.</p>
         </div>
         <div class="type-card card-technical">
-          <h4>Commercial / C&I</h4>
-          <p>Custom plan-set support for larger facilities and more complex electrical or structural coordination.</p>
+          <h3>Commercial solar</h3>
+          <p>For buildings with several meters or service sections, identify which one will serve the new array. Existing electrical drawings help us match the plans to the correct equipment.</p>
         </div>
         <div class="type-card card-technical full-row-span">
-          <h4>Standalone drafting from your field data</h4>
-          <p>Already have a complete survey? Send the verified measurements, photos, equipment schedule and jurisdiction information for CAD intake.</p>
+          <h3>Additions to existing systems</h3>
+          <p>Share the original plans and recent photos. Identify which modules, inverters and electrical equipment will stay, which will move and what the crew will replace.</p>
         </div>
       </div>
     </div>
@@ -298,25 +302,25 @@ const serviceSchema = {
         <!-- Section 5: Electrical Design Documentation -->
         <div class="technical-detail-card card-technical">
           <div class="sub-badge">ELECTRICAL DRAFTING</div>
-          <h3>Clear electrical drawings for review and installation planning</h3>
+          <h3>How the array connects to the service</h3>
           <p>
-            The electrical portion of the plan set should communicate the proposed system without forcing a reviewer or installer to reconstruct the design from scattered notes. Depending on the project, drawings may include conductor and conduit information, overcurrent protection, disconnects, rapid-shutdown components, service interconnection details, inverter or microinverter architecture, battery / gateway connections and equipment ratings.
+            A reviewer should be able to follow the circuit from the modules through the inverter and disconnects to the connection point. Depending on the scope, we show conductor and conduit sizes, overcurrent protection, rapid shutdown equipment and battery connections.
           </p>
           <div class="compliance-note">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            <span>Applicable NEC provisions, utility requirements and local amendments are selected for the actual project jurisdiction and code cycle. The service is prepared around project-specific requirements rather than promising one fixed code edition nationwide.</span>
+            <span>For a panel upgrade, send both the existing panel photos and the proposed replacement specs. We label existing and proposed equipment separately so the crew knows which ratings apply.</span>
           </div>
         </div>
 
         <!-- Section 6: Structural & Roof-Plan Documentation -->
         <div class="technical-detail-card card-technical">
           <div class="sub-badge">STRUCTURAL DRAFTING</div>
-          <h3>Structural & roof-plan documentation</h3>
+          <h3>How the array fits the roof</h3>
           <p>
-            For rooftop projects, the plan set can coordinate module layout with roof geometry, setbacks, access pathways, attachment locations and the structural information available for the project.
+            Two roofs with the same footprint can have different framing. A photo of the roof surface will show a skylight, but it won’t tell the designer whether rafters or trusses support that roof face.
           </p>
           <p>
-            When engineering analysis or stamped calculations are required, drawings should be prepared for review by the appropriate licensed professional rather than represented as a substitute for that engineering review.
+            For attachment details, include the roof covering, framing type, member size and spacing when available. If the project needs a structural analysis, a licensed engineer can review those details and request any additional measurements.
           </p>
         </div>
       </div>
@@ -328,13 +332,13 @@ const serviceSchema = {
     <div class="container">
       <div class="bridge-card card-technical">
         <div class="bridge-text">
-          <span class="bridge-tag">UPSTREAM VERIFICATION</span>
-          <h3>Need verified field data before drafting?</h3>
-          <p>Eliminate drafting assumptions with our standardized on-site solar site surveys across Texas.</p>
+          <span class="bridge-tag">TEXAS FIELD SERVICES</span>
+          <h3>Missing roof measurements or panel photos?</h3>
+          <p>We can arrange a site visit in Texas to collect the details your designer needs. You can also send a survey from your own crew.</p>
         </div>
         <div class="bridge-action">
           <a href="/services/solar-site-surveys/" class="btn btn-outline btn-md">
-            <span>Explore Precision Site Surveys</span>
+            <span>View Solar Site Surveys</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
@@ -348,26 +352,26 @@ const serviceSchema = {
       <div class="grid-2 gap-8">
         <!-- Section 7: AHJ and Utility Workflow -->
         <div class="policy-card card-technical">
-          <div class="sub-badge">LOCALIZED ALIGNMENT</div>
-          <h3>Prepared around the project jurisdiction - not a one-size-fits-all template</h3>
+          <div class="sub-badge">PERMIT REVIEW</div>
+          <h3>Building permits and utility interconnection</h3>
           <p>
-            Solar permitting varies by building department, utility and project type. Our drafting workflow should capture the project AHJ, utility, equipment list, interconnection method and any supplied submission standards before the drawing set is finalized. This allows notes, title blocks, placards and supporting documents to be aligned more closely with the actual permit package.
+            The local permit office, often called the authority having jurisdiction (AHJ), reviews the work under its adopted codes. The utility reviews how the system will connect to its grid. The two reviewers may ask for different drawings or forms.
           </p>
           <p>
-            Where a jurisdiction or utility publishes a specific checklist or required form, that information should be attached to the project intake whenever possible.
+            Send both checklists if you have them. For example, a city may ask for a dimensioned roof access pathway while the utility wants the meter number and disconnect location on a site plan.
           </p>
         </div>
 
         <!-- Section 8: Revision Support -->
         <div class="policy-card card-technical">
-          <div class="sub-badge">PERMITTING LIFECYCLE</div>
-          <h3>Dedicated Revision support</h3>
+          <div class="sub-badge">REVISIONS</div>
+          <h3>How to handle a correction notice</h3>
           <p>
-            Plan-review comments are part of permitting. When an AHJ or utility requests a drawing change, provide the reviewer comments and any updated project information. The CAD team can revise the affected sheets and return an updated package according to the agreed revision scope.
+            Forward the complete review letter and the exact PDF you submitted. If a reviewer refers to sheet E-2, we need to see the same version. We check the comment against related sheets and return the agreed revisions for resubmission.
           </p>
           <div class="compliance-note">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#66717D" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            <span>We do not market this as "guaranteed permit approval." Approval depends on the authority having jurisdiction, utility review, engineering requirements, property conditions and the accuracy of the project information supplied.</span>
+            <span>A request to clarify a label is different from swapping inverters after submission. We’ll confirm whether the change falls within the original scope before revising the plans.</span>
           </div>
         </div>
       </div>
@@ -378,41 +382,41 @@ const serviceSchema = {
   <section class="section section-warm">
     <div class="container">
       <div class="section-header center">
-        <div class="sub-badge">PRODUCTION PIPELINE</div>
-        <h2>CAD Production Workflow</h2>
-        <p class="lead">A disciplined 6-stage drafting sequence from intake review to final delivery.</p>
+        <div class="sub-badge">ORDERING PROCESS</div>
+        <h2>How to order solar CAD drafting</h2>
+        <p class="lead">Start with the project files you have. We’ll identify what’s missing before work begins.</p>
       </div>
 
       <div class="workflow-grid-6">
         <div class="workflow-step card-technical">
           <span class="step-number">01</span>
-          <h4>Submit project inputs</h4>
-          <p>Send the address, site survey or verified field data, equipment schedule, AHJ / utility information and company standards.</p>
+          <h3>Send the project files</h3>
+          <p>Include the address, survey, proposed layout, equipment models, utility and permit office. Add your deadline and any company drawing standards.</p>
         </div>
         <div class="workflow-step card-technical">
           <span class="step-number">02</span>
-          <h4>Intake review</h4>
-          <p>The project is checked for missing information that could affect the drawing set before drafting begins.</p>
+          <h3>Confirm the scope</h3>
+          <p>We check for missing dimensions, unreadable labels and conflicting model numbers. Together we confirm the sheets, file formats and engineering needs.</p>
         </div>
         <div class="workflow-step card-technical">
           <span class="step-number">03</span>
-          <h4>Draft the plan set</h4>
-          <p>Architectural, structural and electrical sheets are prepared around the submitted project scope.</p>
+          <h3>Prepare the drawings</h3>
+          <p>The designer builds the layout from the verified dimensions and prepares the electrical and mounting details for the selected equipment.</p>
         </div>
         <div class="workflow-step card-technical">
           <span class="step-number">04</span>
-          <h4>Internal QA</h4>
-          <p>The drawing package is reviewed for consistency, equipment coordination and obvious drafting errors.</p>
+          <h3>Check the plan set</h3>
+          <p>We compare module counts, system ratings, equipment names and connection points across the drawings and schedules.</p>
         </div>
         <div class="workflow-step card-technical">
           <span class="step-number">05</span>
-          <h4>Delivery / stamp review</h4>
-          <p>Receive the permit package in the agreed format, with professional-engineer review or stamp coordination added when required.</p>
+          <h3>Receive your files</h3>
+          <p>We deliver the agreed files and coordinate any requested engineering review. Your team can then assemble the application for each reviewer.</p>
         </div>
         <div class="workflow-step card-technical">
           <span class="step-number">06</span>
-          <h4>Revision handling</h4>
-          <p>Send reviewer comments or project changes for plan-set updates under the agreed revision policy.</p>
+          <h3>Share reviewer comments</h3>
+          <p>If the permit office or utility requests changes, send the comments and marked-up sheets so we can confirm the revision scope.</p>
         </div>
       </div>
     </div>
@@ -424,25 +428,25 @@ const serviceSchema = {
       <div class="grid-2 gap-8">
         <!-- Section 10: File Formats & Handoff -->
         <div class="info-card card-technical">
-          <div class="sub-badge">DELIVERABLE STANDARDS</div>
-          <h3>File Formats & Digital Handoff</h3>
+          <div class="sub-badge">FILE FORMATS</div>
+          <h3>PDF plans and editable CAD files</h3>
           <p>
-            Typical deliverables may include permit-ready PDF plan sets, editable DWG source files when included in the project scope, supporting calculation or engineering documents, equipment cut sheets and placard / label schedules.
+            Request a PDF for submission and field use. If your in-house team needs to edit the drawings, ask for DWG source files when you order so we can include them in the quote.
           </p>
           <p>
-            File naming and folder organization can be matched to the client workflow for repeat-volume accounts.
+            For recurring work, send a sample title block, sheet numbering convention and preferred file names. We can follow the same format across your projects.
           </p>
         </div>
 
         <!-- Section 11: Nationwide CAD Support -->
         <div class="info-card card-technical">
-          <div class="sub-badge">JURISDICTION COVERAGE</div>
-          <h3>Nationwide CAD Support</h3>
+          <div class="sub-badge">SERVICE AREA</div>
+          <h3>Texas and nationwide drafting</h3>
           <p>
-            Solar CAD design services are available for projects beyond the Texas field-survey footprint.
+            Our field crews cover <a href="/texas-solar-site-surveyors/">Texas service areas</a>. We also prepare solar permit drawings for projects across the U.S. using verified site information from local installers and survey providers.
           </p>
           <p>
-            Because permitting and code cycles differ by location, every project should be drafted from the project address, AHJ, utility and current submission requirements rather than from a generic state template.
+            For projects outside Texas, include the local submission checklist and any utility drawing examples. Even neighboring cities can use different code editions or submission forms.
           </p>
         </div>
       </div>
@@ -454,8 +458,8 @@ const serviceSchema = {
     <div class="container narrow-container">
       <div class="section-header center">
         <div class="sub-badge">QUESTIONS & ANSWERS</div>
-        <h2>Frequently Asked Questions</h2>
-        <p class="lead">Common questions about solar CAD drafting, software deliverables, and permit revisions.</p>
+        <h2>Solar CAD design FAQs</h2>
+        <p class="lead">Practical answers for installers preparing a quote, a permit application or a resubmission.</p>
       </div>
 
       <div class="faq-accordion">
@@ -478,17 +482,17 @@ const serviceSchema = {
   <section class="section section-dark cta-banner-section">
     <div class="container">
       <div class="cta-banner-inner">
-        <h2>Ready to send your next solar project to CAD?</h2>
+        <h2>Get a quote for your PV plan set</h2>
         <p class="cta-lead">
-          Send the site survey, equipment list, project address and permitting requirements. We will review the inputs and confirm the drafting scope before the plan set begins.
+          Send the project address, proposed layout and equipment list. Include your submission deadline so we can confirm what’s needed, the price and the delivery schedule.
         </p>
         <div class="cta-actions">
           <a href={cadWhatsApp} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-            <span>Request a CAD Plan Set</span>
+            <span>Request a CAD Quote</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
           <a href="/contact" class="btn btn-outline-white btn-lg">
-            <span>Send Project Requirements</span>
+            <span>Contact the Team</span>
           </a>
         </div>
       </div>
@@ -718,7 +722,7 @@ const serviceSchema = {
     border-radius: var(--radius-lg);
   }
 
-  .type-card h4 {
+  .type-card h3 {
     color: var(--primary);
     margin-bottom: var(--space-2);
   }
@@ -858,7 +862,7 @@ const serviceSchema = {
     margin-bottom: var(--space-3);
   }
 
-  .workflow-step h4 {
+  .workflow-step h3 {
     margin-bottom: var(--space-2);
     font-size: 1.0625rem;
   }
@@ -989,4 +993,5 @@ const serviceSchema = {
       width: 100%;
     }
   }
+  .type-card a, .info-card a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 </style>
