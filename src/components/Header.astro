@@ -68,8 +68,8 @@ const menus = [
         <a href="/join-us" class={`btn btn-outline btn-sm header-join-btn ${activeNav === 'join-us' ? 'active' : ''}`}>
           <span>Partner With Us</span>
         </a>
-        <a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm header-cta" id="header-dispatch-cta">
-          <span>Inquire Now</span>
+        <a href={whatsappLink} data-contact="text" aria-haspopup="dialog" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm header-cta" id="header-dispatch-cta">
+          <span>Text Us</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
 
@@ -124,8 +124,8 @@ const menus = [
       </ul>
 
       <div class="mobile-drawer-actions">
-        <a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg" style="width: 100%;">
-          <span>Inquire Now</span>
+        <a href={whatsappLink} data-contact="text" aria-haspopup="dialog" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg" style="width: 100%;">
+          <span>Text Us</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="/join-us" class="btn btn-outline btn-lg" style="width: 100%; margin-top: 0.75rem;">
@@ -139,6 +139,23 @@ const menus = [
 <script>
   const menus = document.querySelectorAll<HTMLDetailsElement>('.nav-dropdown');
   menus.forEach(menu => {
+    if (menu.closest('.desktop-nav')) {
+      let timer: number;
+      menu.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse') return;
+        clearTimeout(timer);
+        menu.open = true;
+      });
+      menu.addEventListener('pointerleave', event => {
+        if (event.pointerType !== 'mouse') return;
+        timer = window.setTimeout(() => {
+          if (!menu.matches(':hover') && !menu.querySelector('.submenu :focus')) menu.open = false;
+        }, 220);
+      });
+      menu.querySelector('summary')?.addEventListener('click', event => {
+        if (event.detail && menu.open && window.matchMedia('(hover:hover)').matches) event.preventDefault();
+      });
+    }
     menu.addEventListener('toggle', () => {
       if (menu.open) menus.forEach(other => { if (other !== menu) other.open = false; });
     });
@@ -419,6 +436,7 @@ const menus = [
   summary::after {content:'';width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-3px}
   details[open] summary::after {transform:rotate(225deg);margin-top:3px}
   .submenu {display:grid;padding:.5rem;background:white;border-radius:12px}
+  .desktop-nav .submenu::before {content:"";position:absolute;bottom:100%;left:0;width:100%;height:.5rem}
   .desktop-nav .submenu {position:absolute;top:calc(100% + .5rem);left:0;width:235px;box-shadow:0 10px 30px #102a4326;max-height:calc(100dvh - 100px);overflow:auto}
   .submenu a {padding:.65rem .9rem;color:var(--text-main);font-size:.95rem;font-weight:600;border-radius:7px}
   .submenu a:hover,.submenu a:focus-visible {background:var(--bg-secondary);color:var(--primary)}
