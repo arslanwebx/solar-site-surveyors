@@ -8,6 +8,26 @@ interface Props {
 
 const { activeNav = '' } = Astro.props;
 const whatsappLink = getWhatsAppLink('Hi, I would like to inquire about a solar site survey in Texas.');
+const menus = [
+  {key:'service-areas', label:'Service Areas', links:[
+    ['All Service Areas','/service-areas/'],
+    ['Texas City Directory','/texas-solar-site-surveyors/'],
+    ['Houston','/texas/houston-solar-site-surveyors/'],
+    ['Dallas','/texas/dallas-solar-site-surveyors/'],
+    ['Austin','/texas/austin-solar-site-surveyors/'],
+    ['San Antonio','/texas/san-antonio-solar-site-surveyors/'],
+    ['Fort Worth','/texas/fort-worth-solar-site-surveyors/'],
+    ['El Paso','/texas/el-paso-solar-site-surveyors/'],
+    ['Plano','/texas/plano-solar-site-surveyors/'],
+    ['Corpus Christi','/texas/corpus-christi-solar-site-surveyors/'],
+  ]},
+  {key:'services', label:'Our Services', links:[
+    ['All Services','/services/'],
+    ['Solar Site Surveys','/services/solar-site-surveys/'],
+    ['Solar CAD Designs','/services/solar-cad-designs/'],
+    ['Solar Land Survey','/services/land-survey/']
+  ]}
+];
 ---
 
 <header class="site-header" id="site-header">
@@ -21,12 +41,16 @@ const whatsappLink = getWhatsAppLink('Hi, I would like to inquire about a solar 
       <!-- Desktop Navigation (Centered) -->
       <nav class="desktop-nav" aria-label="Main Navigation">
         <ul class="nav-list">
-          <li>
-            <a href="/service-areas" class={`nav-link ${activeNav === 'service-areas' ? 'active' : ''}`}>Service Areas</a>
+        {menus.map(menu => (
+          <li class="nav-group">
+            <details class="nav-dropdown">
+              <summary class={`nav-link ${activeNav === menu.key ? 'active' : ''}`}>{menu.label}</summary>
+              <div class="submenu">
+                {menu.links.map(([name,url]) => <a href={url}>{name}</a>)}
+              </div>
+            </details>
           </li>
-          <li>
-            <a href="/services" class={`nav-link ${activeNav === 'services' ? 'active' : ''}`}>Our Services</a>
-          </li>
+        ))}
           <li>
             <a href="/blog" class={`nav-link ${activeNav === 'blog' ? 'active' : ''}`}>Blog</a>
           </li>
@@ -63,18 +87,16 @@ const whatsappLink = getWhatsAppLink('Hi, I would like to inquire about a solar 
   <div class="mobile-drawer" id="mobile-drawer">
     <div class="mobile-drawer-content">
       <ul class="mobile-nav-list">
-        <li>
-          <a href="/service-areas" class={`mobile-nav-link ${activeNav === 'service-areas' ? 'active' : ''}`}>
-            <span>Service Areas</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </a>
-        </li>
-        <li>
-          <a href="/services" class={`mobile-nav-link ${activeNav === 'services' ? 'active' : ''}`}>
-            <span>Our Services</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-          </a>
-        </li>
+        {menus.map(menu => (
+          <li class="nav-group">
+            <details class="nav-dropdown">
+              <summary class={`mobile-nav-link ${activeNav === menu.key ? 'active' : ''}`}>{menu.label}</summary>
+              <div class="submenu">
+                {menu.links.map(([name,url]) => <a href={url}>{name}</a>)}
+              </div>
+            </details>
+          </li>
+        ))}
         <li>
           <a href="/blog" class={`mobile-nav-link ${activeNav === 'blog' ? 'active' : ''}`}>
             <span>Blog</span>
@@ -115,6 +137,26 @@ const whatsappLink = getWhatsAppLink('Hi, I would like to inquire about a solar 
 </header>
 
 <script>
+  const menus = document.querySelectorAll<HTMLDetailsElement>('.nav-dropdown');
+  menus.forEach(menu => {
+    menu.addEventListener('toggle', () => {
+      if (menu.open) menus.forEach(other => { if (other !== menu) other.open = false; });
+    });
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  });
+  function closeOutside(event: Event) {
+    const target = event.target;
+    if (target instanceof Node) menus.forEach(menu => {
+      if (!menu.contains(target)) menu.open = false;
+    });
+  }
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
 
@@ -125,7 +167,7 @@ const whatsappLink = getWhatsAppLink('Hi, I would like to inquire about a solar 
       drawer.classList.toggle('is-open');
     });
 
-    const mobileLinks = drawer.querySelectorAll('.mobile-nav-link');
+    const mobileLinks = drawer.querySelectorAll('a');
     mobileLinks.forEach(link => {
       link.addEventListener('click', () => {
         drawer.classList.remove('is-open');
@@ -371,4 +413,16 @@ const whatsappLink = getWhatsAppLink('Hi, I would like to inquire about a solar 
       font-size: 0.8125rem;
     }
   }
+  .nav-group {position:relative}
+  summary {list-style:none;cursor:pointer;gap:.55rem}
+  summary::-webkit-details-marker {display:none}
+  summary::after {content:'';width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-3px}
+  details[open] summary::after {transform:rotate(225deg);margin-top:3px}
+  .submenu {display:grid;padding:.5rem;background:white;border-radius:12px}
+  .desktop-nav .submenu {position:absolute;top:calc(100% + .5rem);left:0;width:235px;box-shadow:0 10px 30px #102a4326;max-height:calc(100dvh - 100px);overflow:auto}
+  .submenu a {padding:.65rem .9rem;color:var(--text-main);font-size:.95rem;font-weight:600;border-radius:7px}
+  .submenu a:hover,.submenu a:focus-visible {background:var(--bg-secondary);color:var(--primary)}
+  .mobile-drawer {max-height:calc(100dvh - 80px);overflow-y:auto}
+  .mobile-nav-list .submenu a {min-height:44px}
+  @media(min-width:1025px){.mobile-drawer.is-open{display:none}}
 </style>
