@@ -13,22 +13,13 @@ const breadcrumbs = [
   { label: 'Texas' }
 ];
 
-// 52 dedicated city authority pages.
-const active52SlugsList = texasCityAuthorityPages.map((page) => page.slug);
-const active52Set = new Set(active52SlugsList);
 const authorityBySlug = new Map(texasCityAuthorityPages.map((page) => [page.slug, page]));
 
-// Keep only the top 500 Texas cities in the public directory.
-// The source dataset remains intact for future expansion, but cards/search
-// on this page are intentionally capped at the first 500 ranked entries.
-const cityDirectory = allTexasCities.slice(0, 500).map((city) => ({
+const cityDirectory = allTexasCities.filter((city) => authorityBySlug.has(city.slug)).map((city) => ({
   ...city,
   keyCoverageNotes: authorityBySlug.get(city.slug)?.hubSummary ?? city.keyCoverageNotes
 }));
 
-// First 100 cities are pre-rendered statically for fast initial load and crawlability.
-const initialCities = cityDirectory.slice(0, 100);
-const remainingCities = cityDirectory.slice(100);
 const defaultCustomSurveyWhatsApp = getWhatsAppLink('Hi, I would like to schedule a solar site survey in Texas.');
 ---
 
@@ -47,7 +38,7 @@ const defaultCustomSurveyWhatsApp = getWhatsAppLink('Hi, I would like to schedul
 
         <h1 class="page-title">Texas Solar Site Survey Coverage & City Directory</h1>
         <p class="lead" style="color: #9FB3C8; max-width: 924px;">
-          Texas solar projects do not share one utility, one permitting path, or one housing type. This directory connects EPCs and installers with {texasCityAuthorityPages.length} dedicated city pages plus our 500 priority Texas city markets for broader survey coordination.
+          Texas solar projects do not share one utility, one permitting path, or one housing type. This directory connects EPCs and installers with {texasCityAuthorityPages.length} dedicated city pages.
         </p>
       </div>
     </div>
@@ -57,10 +48,10 @@ const defaultCustomSurveyWhatsApp = getWhatsAppLink('Hi, I would like to schedul
   <section class="section section-warm" id="city-directory">
     <div class="container">
       <div class="section-header center">
-        <div class="kicker">Top 500 Texas Cities</div>
+        <div class="kicker">Texas City Guides</div>
         <h2>Texas Solar Site Survey City Directory</h2>
         <p class="lead">
-          Browse our 500 priority Texas city markets. Start with one of the {texasCityAuthorityPages.length} published city guides for detailed local survey context, or search the directory to discuss coverage for another project address.
+          Search our {cityDirectory.length} published city guides for local solar site survey requirements and coverage details.
         </p>
 
         <!-- Live Instant Search Bar -->
@@ -75,24 +66,16 @@ const defaultCustomSurveyWhatsApp = getWhatsAppLink('Hi, I would like to schedul
         </div>
       </div>
 
-      <!-- Cities Grid (Initial 100 Pre-rendered) -->
       <div class="cities-grid" id="cities-grid">
-        {initialCities.map((city) => {
-          const hasPage = active52Set.has(city.slug);
-          return (
-            <div class={`city-card card-technical ${hasPage ? 'has-page' : 'is-unlinked'}`} id={city.slug} data-name={city.name.toLowerCase()}>
+        {cityDirectory.map((city) => (
+            <div class="city-card card-technical has-page" id={city.slug} data-name={city.name.toLowerCase()}>
               <div class="city-card-content">
                 <h3 class="city-name">
-                  {hasPage ? (
                     <a href={`/texas/${city.slug}-solar-site-surveyors/`} class="city-title-link">{city.name}</a>
-                  ) : (
-                    <span class="city-title-static">{city.name}</span>
-                  )}
                 </h3>
                 <p class="city-notes">{city.keyCoverageNotes}</p>
               </div>
               <div class="city-card-action">
-                {hasPage ? (
                   <a 
                     href={`/texas/${city.slug}-solar-site-surveyors/`} 
                     class="btn btn-city-explore"
@@ -101,31 +84,11 @@ const defaultCustomSurveyWhatsApp = getWhatsAppLink('Hi, I would like to schedul
                     <span>Explore</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </a>
-                ) : (
-                  <button 
-                    type="button" 
-                    class="btn btn-city-explore btn-unlinked"
-                    disabled
-                    aria-disabled="true"
-                    title="Coverage available across Texas. Dedicated landing page coming soon."
-                  >
-                    <span>Explore</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                  </button>
-                )}
               </div>
             </div>
-          );
-        })}
+        ))}
       </div>
 
-      <!-- Load More Button -->
-      <div class="load-more-wrap" id="load-more-wrap">
-        <button type="button" class="btn btn-outline btn-lg" id="load-more-btn">
-          <span>Load More Texas Cities</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 9l-7 7-7-7"/></svg>
-        </button>
-      </div>
       
       <!-- No Search Results Fallback -->
       <div id="no-cities-msg" class="no-results-box" style="display: none;">
@@ -191,120 +154,21 @@ const defaultCustomSurveyWhatsApp = getWhatsAppLink('Hi, I would like to schedul
   />
 </BaseLayout>
 
-<!-- Client Script for batch loading and search across the top 500 cities -->
-<script define:vars={{ remainingCities, initialCities, active52SlugsList }}>
-  let currentLoadedCount = initialCities.length;
-  const BATCH_SIZE = 100;
-  const grid = document.getElementById('cities-grid');
-  const loadMoreBtn = document.getElementById('load-more-btn');
-  const loadMoreWrap = document.getElementById('load-more-wrap');
-  const searchInput = document.getElementById('city-search');
+<script>
+  const search = document.querySelector<HTMLInputElement>('#city-search');
+  const cards = document.querySelectorAll<HTMLElement>('#cities-grid .city-card');
   const noResults = document.getElementById('no-cities-msg');
-  const active52Set = new Set(active52SlugsList);
 
-  // Helper to create a city card DOM element
-  function createCardElement(city) {
-    const card = document.createElement('div');
-    const hasPage = active52Set.has(city.slug);
-    card.className = `city-card card-technical ${hasPage ? 'has-page' : 'is-unlinked'}`;
-    card.id = city.slug;
-    card.setAttribute('data-name', city.name.toLowerCase());
-    const cityUrl = '/texas/' + city.slug + '-solar-site-surveyors/';
-    
-    card.innerHTML = `
-      <div class="city-card-content">
-        <h3 class="city-name">
-          ${hasPage 
-            ? `<a href="${cityUrl}" class="city-title-link">${city.name}</a>` 
-            : `<span class="city-title-static">${city.name}</span>`}
-        </h3>
-        <p class="city-notes">${city.keyCoverageNotes}</p>
-      </div>
-      <div class="city-card-action">
-        ${hasPage 
-          ? `<a href="${cityUrl}" class="btn btn-city-explore" title="Explore ${city.name}, TX solar site survey coverage">
-              <span>Explore</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>`
-          : `<button type="button" class="btn btn-city-explore btn-unlinked" disabled aria-disabled="true" title="Coverage available across Texas. Dedicated landing page coming soon.">
-              <span>Explore</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>`
-        }
-      </div>
-    `;
-    return card;
-  }
-
-  // Load More Handler (loads next batch)
-  function loadNextBatch() {
-    if (!grid || !remainingCities) return;
-    const startIndex = currentLoadedCount - initialCities.length;
-    const nextCities = remainingCities.slice(startIndex, startIndex + BATCH_SIZE);
-
-    if (nextCities.length > 0) {
-      const fragment = document.createDocumentFragment();
-      nextCities.forEach(city => {
-        fragment.appendChild(createCardElement(city));
-      });
-      grid.appendChild(fragment);
-      currentLoadedCount += nextCities.length;
-    }
-
-    if (startIndex + BATCH_SIZE >= remainingCities.length && loadMoreWrap) {
-      loadMoreWrap.style.display = 'none';
-    }
-  }
-
-  if (loadMoreBtn) {
-    loadMoreBtn.addEventListener('click', loadNextBatch);
-  }
-
-  // Live instant search across the capped 500-city directory
-  const allDataset = [...initialCities, ...remainingCities];
-
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase().trim();
-
-      if (!q) {
-        // Reset to currently loaded view
-        if (grid) {
-          const domCards = grid.querySelectorAll('.city-card');
-          domCards.forEach((c) => {
-            c.style.display = 'flex';
-          });
-        }
-        if (loadMoreWrap) {
-          const startIndex = currentLoadedCount - initialCities.length;
-          loadMoreWrap.style.display = (startIndex < remainingCities.length) ? 'flex' : 'none';
-        }
-        if (noResults) noResults.style.display = 'none';
-        return;
-      }
-
-      // If search query is active, hide load more button
-      if (loadMoreWrap) loadMoreWrap.style.display = 'none';
-
-      // Find matching cities from full dataset
-      const matches = allDataset.filter(c => c.name.toLowerCase().includes(q));
-
-      if (grid) {
-        grid.innerHTML = '';
-        if (matches.length > 0) {
-          const fragment = document.createDocumentFragment();
-          // Show up to 100 search results for instantaneous speed
-          matches.slice(0, 100).forEach(city => {
-            fragment.appendChild(createCardElement(city));
-          });
-          grid.appendChild(fragment);
-          if (noResults) noResults.style.display = 'none';
-        } else {
-          if (noResults) noResults.style.display = 'block';
-        }
-      }
+  search?.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    let matches = 0;
+    cards.forEach((card) => {
+      const visible = card.dataset.name?.includes(query);
+      card.style.display = visible ? '' : 'none';
+      if (visible) matches++;
     });
-  }
+    if (noResults) noResults.style.display = matches ? 'none' : 'block';
+  });
 </script>
 
 <style>
@@ -430,9 +294,6 @@ const defaultCustomSurveyWhatsApp = getWhatsAppLink('Hi, I would like to schedul
     color: var(--accent-gold);
   }
 
-  :global(.city-title-static) {
-    color: var(--primary);
-  }
 
   :global(.city-notes) {
     font-family: var(--font-body);
@@ -485,35 +346,6 @@ const defaultCustomSurveyWhatsApp = getWhatsAppLink('Hi, I would like to schedul
     transform: translateX(3px);
   }
 
-  :global(.btn-city-explore.btn-unlinked) {
-    cursor: default;
-    opacity: 0.6;
-    background-color: var(--bg-secondary);
-    color: var(--text-secondary);
-    border: 1px dashed var(--border-medium, #cbd2d9);
-    pointer-events: none;
-  }
-
-  :global(.btn-city-explore.btn-unlinked:hover) {
-    background-color: var(--bg-secondary);
-    color: var(--text-secondary);
-    border-color: var(--border-medium, #cbd2d9);
-    transform: none;
-  }
-
-  :global(.btn-city-explore.btn-unlinked svg) {
-    opacity: 0.5;
-  }
-
-  :global(.btn-city-explore.btn-unlinked:hover svg) {
-    transform: none;
-  }
-
-  .load-more-wrap {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--space-10);
-  }
 
   .no-results-box {
     text-align: center;
