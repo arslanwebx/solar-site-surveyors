@@ -1,4 +1,5 @@
 ---
+import ContactActions from '../components/ContactActions.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CTASection from '../components/CTASection.astro';
@@ -40,6 +41,7 @@ const defaultCustomSurveyWhatsApp = getWhatsAppLink('Hi, I would like to schedul
         <p class="lead" style="color: #9FB3C8; max-width: 924px;">
           Texas solar projects do not share one utility, one permitting path, or one housing type. This directory connects EPCs and installers with {texasCityAuthorityPages.length} dedicated city pages.
         </p>
+        <ContactActions />
       </div>
     </div>
   </section>
