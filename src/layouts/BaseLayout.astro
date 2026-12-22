@@ -1,4 +1,5 @@
 ---
+import ContactActions from '../components/ContactActions.astro';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -135,5 +136,21 @@ const baseSchema = {
     </main>
     <Footer />
     <WhatsAppFloatingButton />
+    <ContactActions global />
+    {Astro.url.pathname.startsWith('/texas/') && <template id="city-contact"><ContactActions /></template>}
+    <script is:inline>
+      (() => {
+        const template = document.getElementById('city-contact');
+        const heading = document.querySelector('main h1');
+        if (!template || !heading) return;
+        const area = heading.parentElement;
+        const actions = area.querySelector('[class*="actions"],[class*="cta-group"],[class*="buttons"]');
+        if (actions && actions.querySelector('a')) actions.replaceWith(template.content);
+        else {
+          area.querySelectorAll('a.btn').forEach(link => link.remove());
+          area.append(template.content);
+        }
+      })();
+    </script>
   </body>
 </html>
