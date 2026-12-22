@@ -1,4 +1,5 @@
 ---
+import ContactActions from '../../components/ContactActions.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getWhatsAppLink } from '../../data/whatsapp';
@@ -36,7 +37,7 @@ const questions = [
           <h1>Solar Land Survey in Texas</h1>
           <p>Before you finalize a ground-mounted solar layout, check how the crew will reach the array and how the wiring will get back to the meter.</p>
           <p>We coordinate on-site photos and field notes for Texas solar installers, EPCs and property owners. Your design team can review the proposed array area, visible obstacles and electrical route together before drafting starts.</p>
-          <a class="btn btn-primary" href={quote}>Request a survey on WhatsApp</a>
+          <ContactActions />
         </div>
         <aside>
           <div class="kicker">Site visit request</div>
